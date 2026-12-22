@@ -13,7 +13,7 @@ const PAGES: { lang: Lang; chemin: string }[] = [
 ];
 
 // Les trois projets mis en avant sur le CV (spec §6.3)
-const IDS_PROJETS_CV = ['cafet-miage', 'drift-club', 'rallye-club'];
+const IDS_PROJETS_CV = ['cafet-miage', 'club-hub', 'marque'];
 
 const ADRESSE = 'matis.nico123@gmail.com';
 const TELEPHONE = /(?:\+33|0)\s?[67](?:[\s.-]?\d{2}){4}/;

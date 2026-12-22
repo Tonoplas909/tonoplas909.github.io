@@ -53,7 +53,7 @@ nœud « Projets » de l'accueil, la visionneuse et les tests suivent automatiqu
 textes FR et EN ne sont pas vides et que les ids sont uniques. Relancer ensuite `npm run build:og` et
 commiter `public/og-default.png` : l'image de partage par défaut dessine le nombre de projets.
 
-**Deux garde-fous volontaires seulement.** D'abord la liste ordonnée des 8 ids de
+**Deux garde-fous volontaires seulement.** D'abord la liste ordonnée des 5 ids de
 `tests/unit/data.test.ts` (spec §5.2) : elle échoue quand on ajoute, retire ou réordonne un projet,
 avec un message qui renvoie ici ; la mettre à jour dans le même commit que `src/data/projets.ts`
 est la seule modification de test à faire. Ensuite l'absence de lien `demo` pour Cafet'MIAGE, dans
@@ -64,9 +64,9 @@ seulement si `liens.demo` existe), vignettes et galeries. Comme le workflow de d
 tests avant de publier, un garde-fou resté rouge bloque la mise en ligne.
 
 Retirer ou renommer un projet touche aussi quelques tests qui le citent : `cafet-miage` dans
-`tests/e2e/projet.spec.ts` (page lue depuis les données) et `drift-club` dans
+`tests/e2e/projet.spec.ts` (page lue depuis les données) et `club-hub` dans
 `tests/e2e/site.spec.ts` (sitemap). Les trois projets du CV sont fixés dans
-`src/components/CvPage.astro` (`cafet-miage`, `drift-club`, `rallye-club`) et dans la constante
+`src/components/CvPage.astro` (`cafet-miage`, `club-hub`, `marque`) et dans la constante
 `IDS_PROJETS_CV` de `tests/e2e/cv.spec.ts` : à modifier ensemble si l'un d'eux est retiré ou renommé.
 
 ## Ajouter des captures d'écran

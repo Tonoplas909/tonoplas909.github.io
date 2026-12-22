@@ -37,6 +37,6 @@ export const groupesCompetences: GroupeCompetences[] = [
   },
   {
     id: 'temps-reel',
-    items: [{ nom: 'Three.js' }, { nom: 'Web Audio' }, { nom: 'WebRTC' }, { nom: 'Canvas 2D' }],
+    items: [{ nom: 'Three.js' }, { nom: 'WebRTC' }, { nom: 'Canvas 2D' }],
   },
 ];

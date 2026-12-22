@@ -2,7 +2,8 @@ import type { Projet } from './types';
 
 // Textes rédigés à partir des README et des package.json des dépôts : aucun fait ajouté.
 // Ordre d'affichage de la spec §5.2. `stack` vient des dépendances réelles de chaque dépôt.
-// Pas de `liens.demo` pour cafet-miage (§5.4, données personnelles possibles) ni pour volley-club (§5.2).
+// Pas de `liens.demo` pour cafet-miage (§5.4, données personnelles possibles).
+// Les jeux « club » ne sont plus listés un par un : Club Hub les réunit.
 export const projets: Projet[] = [
   {
     id: 'cafet-miage',
@@ -50,159 +51,62 @@ export const projets: Projet[] = [
     liens: { code: 'https://github.com/Tonoplas909/cafeteria-manager' },
   },
   {
-    id: 'drift-club',
-    titre: 'Drift Club',
+    id: 'club-hub',
+    titre: 'Club Hub',
     categorie: 'jeu',
-    depot: 'drift-club',
+    depot: 'club-club',
     vedette: true,
     resume: {
-      fr: "Jeu de drift 3D dans le navigateur : 7 voitures, moteur sonore simulé physiquement, éditeur de niveaux et partage en ligne.",
-      en: "A 3D drifting game in the browser: 7 cars, a physically simulated engine sound, a level editor and online sharing.",
+      fr: "La vitrine et le launcher de mes jeux « club » : huit petits jeux jouables dans le navigateur, présentés en 3D.",
+      en: "The showcase and launcher for my “club” games: eight small browser games, presented in 3D.",
     },
     description: {
       fr: [
-        "Drift Club est un jeu de drift en 3D qui se joue dans le navigateur : on enchaîne les drifts sur des routes de montagne pour faire le plus de points avant la ligne d'arrivée. Un drift rapporte d'autant plus que l'angle et la vitesse sont grands, le combo monte jusqu'à ×5, et un choc contre le décor fait perdre le drift en cours. Trois modes de conduite (Arcade, Semi-arcade, Exigeant) et sept voitures, chacune avec sa propre physique.",
-        "Le moteur sonore est simulé physiquement dans un AudioWorklet, d'après un générateur open source (licence MIT) lui-même tiré d'un article de recherche : chaque cylindre est un tube acoustique, et chaque voiture a son profil moteur. Le jeu propose aussi un éditeur de niveaux (partage par lien, par fichier .json ou publication en ligne), un mode Zen sur une route générée sans fin, et un garage avec des dizaines de livrées par voiture, à débloquer dans des caisses.",
-        "Des comptes avec pseudo, adossés à Supabase, donnent accès à un classement par niveau. Comme la simulation est déterministe, le serveur rejoue chaque course à partir des commandes enregistrées pour vérifier les scores. Le projet est écrit en TypeScript avec Vite et Three.js, testé avec Vitest, et publié sur GitHub Pages après les tests à chaque push.",
+        "Club Hub rassemble les jeux « club », de petits jeux gratuits au code public, faits pour tester des idées. On y trouve huit jeux, de la conduite au volley en passant par la construction d'usine, avec pour chacun un lien pour jouer et un lien vers le code.",
+        "La page enchaîne un manège 3D où tournent les jeux, un chapitre par jeu où le défilement fait tourner et agir son objet, les façons de se mesurer entre amis, puis un launcher façon console : le jeu choisi occupe tout l'écran, et son véhicule finit par sortir de l'image en 3D. Il se parcourt à la souris, aux flèches du clavier ou au toucher.",
+        "Le site est statique, en HTML, CSS et JavaScript avec Three.js. Les modèles 3D sont générés à partir du code des jeux. Sans script ou sans WebGL, les textes, les captures et les liens restent en place.",
       ],
       en: [
-        "Drift Club is a 3D drifting game that runs in the browser: you chain drifts down mountain roads to score as many points as possible before the finish line. A drift is worth more the greater the angle and speed, the combo climbs up to x5, and hitting the scenery loses the drift in progress. There are three driving modes, Arcade, Semi-arcade and Exigeant (no assists), and seven cars, each with its own physics.",
-        "The engine sound is physically simulated in an AudioWorklet, based on an open-source generator (MIT licence) that is itself drawn from a research paper: each cylinder is an acoustic tube, and each car has its own engine profile. The game also offers a level editor (sharing by link, by .json file or by publishing online), a Zen mode on an endless generated road, and a garage with dozens of liveries per car, unlocked from crates.",
-        "Accounts with a username, backed by Supabase, give access to a leaderboard for each level. Since the simulation is deterministic, the server replays each race from the recorded inputs to verify scores. The project is written in TypeScript with Vite and Three.js, tested with Vitest, and published to GitHub Pages after the tests pass on every push.",
+        "Club Hub brings together the “club” games: small, free games with public code, built to try out ideas. It holds eight games, from driving to volleyball to factory building, each with a link to play and a link to the code.",
+        "The page runs through a 3D carousel of the games, one chapter per game where scrolling turns and animates its object, the ways to compete with friends, then a console-style launcher: the chosen game fills the screen, and its vehicle ends up breaking out of the picture in 3D. It works with the mouse, the arrow keys or touch.",
+        "The site is static, written in HTML, CSS and JavaScript with Three.js. The 3D models are generated from the games' own code. Without scripts or WebGL, the text, screenshots and links are still there.",
       ],
     },
     points: {
       fr: [
-        "Moteur sonore simulé physiquement dans un AudioWorklet, avec un profil par voiture",
-        "7 voitures aux physiques distinctes et 3 modes de conduite",
-        "Éditeur de niveaux avec partage par lien, fichier .json ou publication en ligne",
-        "Mode Zen : une route sans fin générée au fil des kilomètres, sans jamais se recouper",
-        "Classement en ligne dont les scores sont vérifiés par rejeu déterministe côté serveur",
+        "Manège 3D, chapitres animés au défilement et launcher façon console",
+        "Huit jeux réunis, chacun avec son lien pour jouer et son code",
+        "Modèles 3D générés à partir du code des jeux",
+        "Navigation à la souris, au clavier et au toucher",
+        "Contenu lisible sans JavaScript ni WebGL, et animations réduites respectées",
       ],
       en: [
-        "Physically simulated engine sound in an AudioWorklet, with one profile per car",
-        "7 cars with distinct physics and 3 driving modes",
-        "Level editor with sharing by link, .json file or online publishing",
-        "Zen mode: an endless road generated as you drive, never crossing itself",
-        "Online leaderboard with scores verified by deterministic replay on the server",
+        "3D carousel, scroll-driven chapters and a console-style launcher",
+        "Eight games in one place, each with a play link and its code",
+        "3D models generated from the games' own code",
+        "Mouse, keyboard and touch navigation",
+        "Readable without JavaScript or WebGL, and respects reduced motion",
       ],
     },
-    stack: ['TypeScript', 'Three.js', 'Vite', 'Supabase', 'Vitest', 'Web Audio'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
     liens: {
-      demo: 'https://tonoplas909.github.io/drift-club/',
-      code: 'https://github.com/Tonoplas909/drift-club',
+      demo: 'https://tonoplas909.github.io/club-club/',
+      code: 'https://github.com/Tonoplas909/club-club',
     },
     legendes: {
       '01.png': {
-        fr: 'Départ d\'une course sur le Col du Loup : la voiture sur la ligne, compte à rebours à l\'écran',
-        en: 'Start of a race on Col du Loup: the car on the line, countdown on screen',
+        fr: 'Accueil : le manège 3D où tournent les jeux',
+        en: 'Home: the 3D carousel of the games',
       },
       '02.png': {
-        fr: 'Menu principal : jouer, défi du jour, mode Zen, garage, caisses, éditeur et statistiques',
-        en: 'Main menu: play, daily challenge, Zen mode, garage, crates, editor and statistics',
+        fr: 'Le launcher façon console, sur Drift Club',
+        en: 'The console-style launcher, on Drift Club',
       },
       '03.png': {
-        fr: 'Choix du niveau parmi les circuits officiels, avec leur longueur, leur décor et leur heure',
-        en: 'Level selection among the official tracks, with their length, scenery and time of day',
+        fr: 'Le chapitre de Rallye Club, avec sa voiture en 3D',
+        en: 'The Rallye Club chapter, with its car in 3D',
       },
     },
-  },
-  {
-    id: 'rallye-club',
-    titre: 'Rallye Club',
-    categorie: 'jeu',
-    depot: 'rallye-club',
-    resume: {
-      fr: "11 spéciales générées de façon procédurale, météo dynamique, notes de copilote lues à voix haute.",
-      en: "11 procedurally generated stages, dynamic weather and co-driver pace notes read aloud.",
-    },
-    description: {
-      fr: [
-        "Rallye Club est un jeu de rallye 3D qui se joue dans le navigateur. Il reprend l'esprit et la personnalisation de Drift Club, mais ici on ne drifte pas : on court contre la montre. Les 11 spéciales (Vosges, Corse, Suède, Maroc, Monte-Carlo, Finlande, Kenya, Japon…) sont générées de façon procédurale, avec un tracé toujours identique pour une même spéciale, une météo dynamique (la pluie peut arriver en pleine spéciale) et des versions de nuit.",
-        "La conduite repose sur une physique arcade : transferts de charge, cercle d'adhérence, adhérence propre à chaque surface et dégâts mécaniques qui changent vraiment la conduite. Les notes du copilote sont affichées et lues à voix haute en français, et les temps intermédiaires se comparent au record, avec un fantôme du meilleur passage et des médailles. Le mode carrière propose un championnat de 9 rallyes face à 9 pilotes IA, et le garage permet de personnaliser 9 voitures.",
-        "Le code est en JavaScript (modules ES), avec Three.js fourni dans le dépôt et sans étape de compilation. La logique de jeu (physique, carrière, pneus et dégâts, fusion des sauvegardes) est séparée du rendu et testée sous Node, y compris un pilote automatique qui termine chaque spéciale avec chaque voiture. Des comptes en ligne Supabase sont codés mais désactivés pour l'instant : le jeu fonctionne entièrement hors ligne et enregistre la progression dans le navigateur.",
-      ],
-      en: [
-        "Rallye Club is a 3D rally game that runs in the browser. It takes the spirit and the customisation of Drift Club, but here there is no drifting: you race against the clock. The 11 stages (Vosges, Corsica, Sweden, Morocco, Monte-Carlo, Finland, Kenya, Japan…) are procedurally generated, with the same layout every time for a given stage, dynamic weather (rain can start mid-stage) and night versions.",
-        "Driving relies on arcade physics: weight transfer, a friction circle, grip specific to each surface, and mechanical damage that genuinely changes how the car handles. Co-driver pace notes are shown on screen and read aloud in French, and split times are compared to the record, with a ghost of the best run and medals. Career mode offers a championship of 9 rallies against 9 AI drivers, and the garage lets you customise 9 cars.",
-        "The code is JavaScript (ES modules), with Three.js shipped in the repository and no build step. The game logic (physics, career, tyres and damage, save merging) is separate from rendering and tested under Node, including an autopilot that finishes every stage with every car. Online accounts with Supabase are coded but currently disabled: the game works fully offline and stores progress in the browser.",
-      ],
-    },
-    points: {
-      fr: [
-        "11 spéciales générées de façon procédurale, au tracé identique pour une même spéciale",
-        "Physique arcade : transferts de charge, cercle d'adhérence, adhérence propre à chaque surface, dégâts mécaniques",
-        "Notes de copilote lues à voix haute, fantôme du meilleur passage et médailles",
-        "Carrière : championnat de 9 rallyes face à 9 pilotes IA",
-        "Logique de jeu testée sous Node, sans navigateur, avec un pilote automatique qui finit chaque spéciale",
-      ],
-      en: [
-        "11 procedurally generated stages, with the same layout every time for a given stage",
-        "Arcade physics: weight transfer, friction circle, per-surface grip, mechanical damage",
-        "Co-driver notes read aloud, ghost of the best run and medals",
-        "Career: a championship of 9 rallies against 9 AI drivers",
-        "Game logic tested under Node, without a browser, with an autopilot that finishes every stage",
-      ],
-    },
-    stack: ['JavaScript', 'Three.js', 'Web Audio'],
-    liens: {
-      demo: 'https://tonoplas909.github.io/rallye-club/',
-      code: 'https://github.com/Tonoplas909/rallye-club',
-    },
-    legendes: {
-      '01.png': {
-        fr: 'Départ de la spéciale Forêt des Vosges, avec la carte du tracé et le compteur',
-        en: 'Start of the Forêt des Vosges stage, with the stage map and the speedometer',
-      },
-      '02.png': {
-        fr: 'Menu principal : carrière, course libre, défi du jour et garage',
-        en: 'Main menu: career, free race, daily challenge and garage',
-      },
-      '03.png': {
-        fr: 'Course libre : les spéciales, avec leur surface, leur longueur, leur météo et leurs temps de référence',
-        en: 'Free race: the stages, with their surface, length, weather and target times',
-      },
-    },
-  },
-  {
-    id: 'volley-club',
-    titre: 'Volley Club',
-    categorie: 'jeu',
-    depot: 'volley-club',
-    resume: {
-      fr: "Volley-ball 3D en 2 contre 2 face à l'IA, avec 3 niveaux de difficulté, au clavier ou à la manette.",
-      en: "3D volleyball, 2 vs 2 against the AI, with 3 difficulty levels, on keyboard or gamepad.",
-    },
-    description: {
-      fr: [
-        "Volley Club est un jeu de volley-ball 3D qui se joue dans le navigateur. En 2 contre 2, on contrôle un personnage : il faut se placer au bon endroit, puis réceptionner, passer et attaquer au bon moment. La V1 est jouable : un match complet contre l'IA, avec trois niveaux de difficulté.",
-        "Le jeu offre un vrai éventail de gestes : service, passe, attaque avec un saut qu'on charge en maintenant la touche, contre, feinte, frappe au sol et plongeon. Il se joue au clavier et à la souris ou à la manette, avec une caméra orientable, un mode pause et un mode debug avec ralenti.",
-        "Le projet est écrit en TypeScript avec Vite, Three.js et Vitest. Le code sépare la simulation (balle, règles, IA), le rendu 3D et les entrées, et le dépôt documente sa conception : spécification de la V1, plan d'implémentation et journal d'avancement.",
-      ],
-      en: [
-        "Volley Club is a 3D volleyball game that runs in the browser. In 2 vs 2, you control one player: you have to get into the right position, then receive, set and attack at the right moment. V1 is playable: a full match against the AI, with three difficulty levels.",
-        "The game offers a real range of moves: serve, set, attack with a jump you charge by holding the button, block, feint, ground hit and dive. It plays on keyboard and mouse or on a gamepad, with an adjustable camera, a pause mode and a debug mode with slow motion.",
-        "The project is written in TypeScript with Vite, Three.js and Vitest. The code separates the simulation (ball, rules, AI) from the 3D rendering and the inputs, and the repository documents its design: V1 specification, implementation plan and progress log.",
-      ],
-    },
-    points: {
-      fr: [
-        "Match 2 contre 2 complet contre l'IA, avec 3 niveaux de difficulté",
-        "Service, passe, attaque à saut chargé, contre, feinte, frappe au sol et plongeon",
-        "Jouable au clavier et à la souris ou à la manette",
-        "Code organisé en simulation, rendu et entrées, en TypeScript avec Three.js et Vitest",
-        "Spécification, plan d'implémentation et journal d'avancement dans le dépôt",
-      ],
-      en: [
-        "Full 2 vs 2 match against the AI, with 3 difficulty levels",
-        "Serve, set, charged-jump attack, block, feint, ground hit and dive",
-        "Playable on keyboard and mouse or on a gamepad",
-        "Code organised into simulation, rendering and inputs, in TypeScript with Three.js and Vitest",
-        "Specification, implementation plan and progress log kept in the repository",
-      ],
-    },
-    stack: ['TypeScript', 'Three.js', 'Vite', 'Vitest'],
-    liens: { code: 'https://github.com/Tonoplas909/volley-club' },
   },
   {
     id: 'tanks',
@@ -254,59 +158,6 @@ export const projets: Projet[] = [
       '02.png': {
         fr: 'Menu : campagne solo, partie en ligne à créer ou à rejoindre',
         en: 'Menu: solo campaign, online game to create or join',
-      },
-    },
-  },
-  {
-    id: 'moto-club',
-    titre: 'Moto Club',
-    categorie: 'jeu',
-    depot: 'moto-club',
-    resume: {
-      fr: "Jeu de wheelie en 3D low poly : dose les gaz et le frein arrière pour tenir la roue avant levée le plus loin possible.",
-      en: "A low-poly 3D wheelie game: balance throttle and rear brake to hold the front wheel up as far as you can.",
-    },
-    description: {
-      fr: [
-        "Moto Club est un petit jeu de wheelie en 3D low poly, jouable dans le navigateur au clavier, à la souris ou au tactile. Il faut lever la roue avant, puis doser les gaz et le frein arrière pour tenir le wheelie le plus loin possible : plus l'angle monte, plus on marque, mais passé le point d'équilibre, c'est le looping.",
-        "Le score se compte par mètre parcouru en wheelie, multiplié selon l'angle (de ×1 à ×4), avec un combo qui grimpe tant qu'on reste dans la zone Parfait ou au-delà. La physique du wheelie est modélisée comme un pendule inversé, avec un moteur à inertie, et la route est jalonnée de dos d'âne de plus en plus nombreux. Le record est sauvegardé dans le navigateur.",
-        "Le jeu est écrit en JavaScript (modules ES), avec three.js chargé depuis un CDN et sans étape de compilation. Le décor low poly est généré par tronçons, le son du moteur est synthétisé en WebAudio, et la physique est testée sous Node. À chaque push sur la branche principale, un workflow lance les tests puis publie le jeu sur GitHub Pages.",
-      ],
-      en: [
-        "Moto Club is a small low-poly 3D wheelie game that plays in the browser with keyboard, mouse or touch. You lift the front wheel, then balance throttle and rear brake to hold the wheelie as far as you can: the higher the angle, the more you score, but past the balance point it flips into a loop.",
-        "The score counts per metre travelled on the wheelie, multiplied by the angle (from x1 to x4), with a combo that grows as long as you stay in the Perfect zone or beyond. The wheelie physics is modelled as an inverted pendulum, with an engine that has inertia, and the road is dotted with more and more speed bumps. The best score is saved in the browser.",
-        "The game is written in JavaScript (ES modules), with three.js loaded from a CDN and no build step. The low-poly scenery is generated in sections, the engine sound is synthesised with WebAudio, and the physics is tested under Node. On every push to the main branch, a workflow runs the tests and then publishes the game to GitHub Pages.",
-      ],
-    },
-    points: {
-      fr: [
-        "Physique du wheelie modélisée en pendule inversé, avec un moteur à inertie",
-        "Score au mètre multiplié selon l'angle (×1 à ×4), avec un combo",
-        "Décor low poly généré par tronçons, bosses de route générées de façon déterministe",
-        "Son du moteur synthétisé en WebAudio",
-        "Physique testée sous Node, publication automatique sur GitHub Pages après les tests",
-      ],
-      en: [
-        "Wheelie physics modelled as an inverted pendulum, with an engine that has inertia",
-        "Score per metre multiplied by the angle (x1 to x4), with a combo",
-        "Low-poly scenery generated in sections, road bumps generated deterministically",
-        "Engine sound synthesised with WebAudio",
-        "Physics tested under Node, automatic publishing to GitHub Pages after the tests",
-      ],
-    },
-    stack: ['JavaScript', 'Three.js', 'Web Audio'],
-    liens: {
-      demo: 'https://tonoplas909.github.io/moto-club/',
-      code: 'https://github.com/Tonoplas909/moto-club',
-    },
-    legendes: {
-      '01.png': {
-        fr: 'Wheelie en cours, avec la jauge d\'angle et le score',
-        en: 'A wheelie in progress, with the angle gauge and the score',
-      },
-      '02.png': {
-        fr: 'Écran d\'accueil et commandes : gaz, frein arrière, zone Parfait et looping',
-        en: 'Start screen and controls: throttle, rear brake, Perfect zone and looping',
       },
     },
   },

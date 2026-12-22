@@ -93,8 +93,8 @@ test.describe('robots, sitemap, favicon et image de partage', () => {
       return alternatives;
     };
 
-    const fr = `${SITE}/projets/drift-club/`;
-    const en = `${SITE}/en/projects/drift-club/`;
+    const fr = `${SITE}/projets/club-hub/`;
+    const en = `${SITE}/en/projects/club-hub/`;
     expect(alternativesDe(fr)).toMatchObject({ fr, en });
     expect(alternativesDe(en)).toMatchObject({ fr, en });
     expect(alternativesDe(`${SITE}/`)).toMatchObject({ fr: `${SITE}/`, en: `${SITE}/en/` });

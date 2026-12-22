@@ -18,7 +18,7 @@ interface Props {
 const { lang } = Astro.props;
 
 // Les trois projets mis en avant sur le CV, un par ligne
-const projetsCv = ['cafet-miage', 'drift-club', 'rallye-club'].map(projetParId);
+const projetsCv = ['cafet-miage', 'club-hub', 'marque'].map(projetParId);
 
 // Adresse affichée d'un lien, sans protocole, « www. » ni barre finale : « github.com/Tonoplas909 »
 function adresseCourte(url: string): string {

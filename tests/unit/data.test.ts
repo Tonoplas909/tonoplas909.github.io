@@ -25,11 +25,8 @@ describe('projets', () => {
         'retiré ou réordonné), mets à jour cette liste, et seulement elle : voir le README, « Ajouter un projet ».',
     ).toEqual([
       'cafet-miage',
-      'drift-club',
-      'rallye-club',
-      'volley-club',
+      'club-hub',
       'tanks',
-      'moto-club',
       'pit-wall',
       'marque',
     ]);
