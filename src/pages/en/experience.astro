@@ -1,0 +1,11 @@
+---
+import PageExperiences from '../../components/PageExperiences.astro';
+import { t } from '../../i18n/ui';
+import Base from '../../layouts/Base.astro';
+
+const lang = 'en';
+---
+
+<Base lang={lang} title={t(lang, 'experiences.page.titre')} description={t(lang, 'experiences.page.description')}>
+  <PageExperiences lang={lang} />
+</Base>

@@ -191,12 +191,13 @@ export function ombre(g: Gabarit): Projete {
   return projeter([0, SOL_Y, 0], g);
 }
 
-/** Les nœuds de l'accueil : les cinq sections, puis le statut. */
-export type NoeudId = 'projets' | 'parcours' | 'competences' | 'cv' | 'contact' | 'statut';
+/** Les nœuds de l'accueil : les six sections, puis le statut. */
+export type NoeudId = 'projets' | 'experiences' | 'parcours' | 'competences' | 'cv' | 'contact' | 'statut';
 
 /** Position 3D de chaque nœud autour du noyau : devant, derrière, sur les côtés. */
 export const POSITIONS: Record<NoeudId, Vec3> = {
   projets: [3.0, -1.3, 1.2],
+  experiences: [0.9, -2.5, 1.0],
   parcours: [-3.1, -1.0, -1.4],
   competences: [-2.4, 1.2, 1.9],
   cv: [2.2, 1.6, -2.4],
@@ -204,7 +205,7 @@ export const POSITIONS: Record<NoeudId, Vec3> = {
   statut: [1.2, 2.0, 2.6],
 };
 
-export const NOEUDS: readonly NoeudId[] = ['projets', 'parcours', 'competences', 'cv', 'contact', 'statut'];
+export const NOEUDS: readonly NoeudId[] = ['projets', 'experiences', 'parcours', 'competences', 'cv', 'contact', 'statut'];
 
 export interface PlacementNoeud {
   id: NoeudId;

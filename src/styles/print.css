@@ -175,6 +175,11 @@
     color: #3d4c63;
   }
 
+  .cv-missions {
+    margin: 1pt 0 0;
+    padding-left: 10pt;
+  }
+
   /* Les stages tiennent sur une ligne : période · intitulé — détail */
   .cv-entree--compacte {
     display: block;

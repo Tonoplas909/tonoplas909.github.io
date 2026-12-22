@@ -199,7 +199,7 @@ const langues: { code: Lang; libelle: string }[] = [
     }
   }
 
-  /* Téléphone : logo et langues sur la première ligne, les cinq sections sur la seconde */
+  /* Téléphone : logo et langues sur la première ligne, les six sections en dessous, sur deux rangées de trois */
   @media (max-width: 760px) {
     .site-header {
       gap: 4px 12px;
@@ -212,8 +212,9 @@ const langues: { code: Lang; libelle: string }[] = [
     }
 
     .nav-liens {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       width: 100%;
-      justify-content: space-between;
     }
 
     .nav-lien {

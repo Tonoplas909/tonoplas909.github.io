@@ -47,6 +47,7 @@ describe('constructeurs de chemins', () => {
   it('pages de section, avec un segment traduit en anglais', () => {
     expect(SECTIONS.map((section) => sectionPath('fr', section))).toEqual([
       '/projets/',
+      '/experiences/',
       '/parcours/',
       '/competences/',
       '/cv/',
@@ -54,6 +55,7 @@ describe('constructeurs de chemins', () => {
     ]);
     expect(SECTIONS.map((section) => sectionPath('en', section))).toEqual([
       '/en/projects/',
+      '/en/experience/',
       '/en/background/',
       '/en/skills/',
       '/en/cv/',
@@ -64,11 +66,11 @@ describe('constructeurs de chemins', () => {
 
 describe('sections', () => {
   it('sont numérotées de 01 à 05 dans l’ordre de la navigation', () => {
-    expect(SECTIONS.map(numeroSection)).toEqual(['01', '02', '03', '04', '05']);
+    expect(SECTIONS.map(numeroSection)).toEqual(['01', '02', '03', '04', '05', '06']);
   });
 
   it('s’enchaînent, la dernière n’ayant pas de suivante', () => {
-    expect(sectionSuivante('projets')).toBe('parcours');
+    expect(sectionSuivante('projets')).toBe('experiences');
     expect(sectionSuivante('cv')).toBe('contact');
     expect(sectionSuivante('contact')).toBeUndefined();
   });

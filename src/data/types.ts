@@ -28,6 +28,19 @@ export interface EntreeParcours {
   detail?: Localise;
   debut?: number;
   fin?: number | null;
+  /** Expérience professionnelle détaillée : présente sur la page Expériences (et, pour les missions, sur le CV). */
+  experience?: Experience;
+}
+
+export interface Experience {
+  entreprise: string;
+  /** Intitulé du poste, seulement s'il est connu. */
+  poste?: Localise;
+  contrat: Localise;
+  /** Missions, à renseigner : rien n'est affiché tant qu'elles manquent. */
+  missions?: Localise<string[]>;
+  /** Noms présents dans les groupes de compétences. */
+  technos?: string[];
 }
 
 export interface Profil {

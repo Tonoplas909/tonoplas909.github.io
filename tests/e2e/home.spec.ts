@@ -41,7 +41,7 @@ test.describe('accueil avec JavaScript', () => {
     await expect(page.locator('h1')).toHaveText(profil.nom);
   });
 
-  test('relie les six nœuds du noyau à leur page, dans l’ordre des sections', async ({ page }) => {
+  test('relie les sept nœuds du noyau à leur page, dans l’ordre des sections', async ({ page }) => {
     for (const lang of ['fr', 'en'] as const) {
       await page.goto(lang === 'fr' ? '/' : '/en/');
 

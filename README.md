@@ -4,10 +4,12 @@ Portfolio et CV bilingues (français et anglais) de Matis Demore, développeur f
 <https://tonoplas909.github.io/>. Site statique construit avec [Astro](https://astro.build),
 sans cookie, sans statistiques et sans requête vers un tiers (polices hébergées).
 
-- `/` et `/en/` : accueil, un noyau 3D animé relié à six nœuds (les cinq sections et le statut)
+- `/` et `/en/` : accueil, un noyau 3D animé relié à sept nœuds (les six sections et le statut)
 - `/projets/` et `/en/projects/` : les projets, avec filtre
 - `/projets/<id>/` et `/en/projects/<id>/` : une page par projet, avec galerie de captures
 - `/parcours/` et `/en/background/` : le parcours
+- `/experiences/` et `/en/experience/` : les expériences professionnelles (champ `experience` de
+  `src/data/parcours.ts`, avec ses `missions` facultatives, reprises sur le CV)
 - `/competences/` et `/en/skills/` : les compétences, reliées aux projets et aux alternances
 - `/cv/` et `/en/cv/` : le CV, imprimable ; ses PDF sont générés au déploiement
 - `/contact/` et `/en/contact/` : e-mail, GitHub, LinkedIn et statut

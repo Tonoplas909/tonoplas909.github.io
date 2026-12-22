@@ -16,6 +16,8 @@ const PAGES = [
   projectPath('en', projetGalerie.id),
   sectionPath('fr', 'projets'),
   sectionPath('en', 'projets'),
+  sectionPath('fr', 'experiences'),
+  sectionPath('en', 'experiences'),
   sectionPath('fr', 'parcours'),
   sectionPath('en', 'competences'),
   sectionPath('fr', 'competences'),

@@ -79,6 +79,14 @@ vers la section suivante.
 - **Contact** : e-mail (protégé comme avant), GitHub, LinkedIn, et l'encadré du statut avec l'échéance.
 - **404** : « Nœud introuvable », une liaison rompue partant du noyau, retour au noyau (bilingue comme avant).
 
+### Expériences (ajout du 2026-12-22)
+
+Une sixième section, `/experiences/` et `/en/experience/`, placée entre Projets et Parcours (les numéros et les
+nœuds suivent : six sections, puis le statut en 07). Une carte par alternance (Eng'IT, HIMYDATA, QITI), tirée
+du champ `experience` des entrées du parcours ; Flunch reste dans la frise seulement. Poste, missions et
+technos ne s'affichent que s'ils sont renseignés ; les missions sont aussi reprises sur le CV, qui tient sur
+une page jusqu'à trois missions d'une ligne par emploi.
+
 ## 5. Accessibilité
 
 Inchangé dans l'esprit : contraste AA, cibles de 44 px, focus visible couleur accent, un h1 par page,

@@ -1,5 +1,5 @@
 ---
-// Accueil (spec 2026-11-02 §3) : le noyau en fil de fer et ses six nœuds. La scène est calculée ici pour un
+// Accueil (spec 2026-11-02 §3) : le noyau en fil de fer et ses sept nœuds. La scène est calculée ici pour un
 // premier rendu fixe (sans JavaScript, tout reste lisible et chaque nœud est un lien), puis le script
 // l'anime avec les mêmes calculs (lib/noyau.ts).
 import { competences } from '../data/competences';
@@ -8,6 +8,7 @@ import { profil } from '../data/profil';
 import { projets } from '../data/projets';
 import type { Lang } from '../data/types';
 import { remplir, t } from '../i18n/ui';
+import { trierParcours } from '../lib/parcours';
 import {
   GABARITS,
   NOEUDS,
@@ -37,6 +38,8 @@ interface Libelle {
 
 const etat = statut(lang);
 const jouables = projets.filter((projet) => projet.categorie === 'jeu' && projet.liens.demo).length;
+// Entreprises des expériences détaillées, de la plus récente à la plus ancienne
+const entreprises = trierParcours(parcours).flatMap((entree) => entree.experience?.entreprise ?? []);
 const debuts = parcours.flatMap((entree) => (entree.debut === undefined ? [] : [entree.debut]));
 
 const libelles: Record<NoeudId, Libelle> = {
@@ -46,6 +49,13 @@ const libelles: Record<NoeudId, Libelle> = {
     titre: t(lang, 'nav.projets'),
     sous: remplir(t(lang, 'noeud.projets.sous'), { n: projets.length, j: jouables }),
     href: sectionPath(lang, 'projets'),
+  },
+  experiences: {
+    numero: numeroSection('experiences'),
+    tag: t(lang, 'noeud.experiences.tag'),
+    titre: t(lang, 'nav.experiences'),
+    sous: entreprises.join(' · '),
+    href: sectionPath(lang, 'experiences'),
   },
   parcours: {
     numero: numeroSection('parcours'),
@@ -76,7 +86,8 @@ const libelles: Record<NoeudId, Libelle> = {
     href: sectionPath(lang, 'contact'),
   },
   statut: {
-    numero: '06',
+    // Après la dernière section
+    numero: String(SECTIONS.length + 1).padStart(2, '0'),
     tag: t(lang, 'noeud.statut.tag'),
     titre: etat.titre,
     sous: etat.court,

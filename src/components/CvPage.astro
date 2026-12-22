@@ -32,6 +32,7 @@ const entrees = trierParcours(parcours).map((entree) => ({
   periode: formatPeriode(entree, lang),
   titre: entree.titre[lang],
   detail: entree.detail?.[lang],
+  missions: entree.experience?.missions?.[lang] ?? [],
 }));
 ---
 
@@ -78,6 +79,13 @@ const entrees = trierParcours(parcours).map((entree) => ({
               <div class="cv-contenu">
                 <div class="cv-poste">{entree.titre}</div>
                 {entree.detail && <div class="cv-detail">{entree.detail}</div>}
+                {entree.missions.length > 0 && (
+                  <ul class="cv-missions">
+                    {entree.missions.map((mission) => (
+                      <li>{mission}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           )
@@ -241,6 +249,12 @@ const entrees = trierParcours(parcours).map((entree) => ({
 
     .cv-detail {
       color: #4d545c;
+    }
+
+    .cv-missions {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: #2a2f35;
     }
 
     /* Les stages tiennent sur une ligne : période · intitulé — détail */

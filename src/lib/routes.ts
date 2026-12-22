@@ -6,13 +6,14 @@ import type { Lang } from '../data/types';
 const PREFIXE_EN = 'en';
 
 /** Les pages de section, dans l'ordre de la navigation (et des nœuds du noyau). */
-export type SectionId = 'projets' | 'parcours' | 'competences' | 'cv' | 'contact';
+export type SectionId = 'projets' | 'experiences' | 'parcours' | 'competences' | 'cv' | 'contact';
 
-export const SECTIONS: readonly SectionId[] = ['projets', 'parcours', 'competences', 'cv', 'contact'];
+export const SECTIONS: readonly SectionId[] = ['projets', 'experiences', 'parcours', 'competences', 'cv', 'contact'];
 
 // Segment d'URL de chaque section, par langue
 const SEGMENTS: Record<SectionId, Record<Lang, string>> = {
   projets: { fr: 'projets', en: 'projects' },
+  experiences: { fr: 'experiences', en: 'experience' },
   parcours: { fr: 'parcours', en: 'background' },
   competences: { fr: 'competences', en: 'skills' },
   cv: { fr: 'cv', en: 'cv' },
@@ -53,7 +54,7 @@ export function cvPath(lang: Lang): string {
   return sectionPath(lang, 'cv');
 }
 
-/** Numéro affiché d'une section : « 01 » pour les projets, « 05 » pour le contact. */
+/** Numéro affiché d'une section : « 01 » pour les projets, « 06 » pour le contact. */
 export function numeroSection(section: SectionId): string {
   return String(SECTIONS.indexOf(section) + 1).padStart(2, '0');
 }

@@ -95,9 +95,9 @@ describe('nœuds', () => {
 });
 
 describe('scène', () => {
-  it('relie chaque nœud au noyau : cinq lignes cyan et une ligne orange pour le statut', () => {
+  it('relie chaque nœud au noyau : six lignes cyan et une ligne orange pour le statut', () => {
     const { liens } = calculerScene(GABARITS.large, { yaw: 0.2, pitch: 0 });
-    expect(segments(liens.avant) + segments(liens.arriere)).toBe(5);
+    expect(segments(liens.avant) + segments(liens.arriere)).toBe(6);
     expect(segments(liens.statut)).toBe(1);
   });
 

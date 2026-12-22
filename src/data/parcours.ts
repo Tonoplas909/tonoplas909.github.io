@@ -1,7 +1,7 @@
 import type { EntreeParcours } from './types';
 
 // Ordre de la spec §5.3 (déjà du plus récent au plus ancien). L'affichage passe par `trierParcours`.
-// Flunch n'a pas de `detail` : l'intitulé du poste n'est pas connu, rien n'est inventé.
+// Flunch n'a ni `detail` ni `experience` : il reste dans la frise seulement. Rien n'est inventé.
 export const parcours: EntreeParcours[] = [
   {
     id: 'm1-miage',
@@ -21,6 +21,7 @@ export const parcours: EntreeParcours[] = [
     fin: null,
     titre: { fr: "Alternance, Eng'IT", en: "Work-study placement, Eng'IT" },
     detail: { fr: 'ESN à Sophia-Antipolis', en: 'IT services company in Sophia-Antipolis' },
+    experience: { entreprise: "Eng'IT", contrat: { fr: 'Alternance', en: 'Work-study placement' } },
   },
   {
     id: 'flunch',
@@ -41,6 +42,12 @@ export const parcours: EntreeParcours[] = [
     detail: {
       fr: 'Python et frontend (Vue.js, Angular)',
       en: 'Python and frontend (Vue.js, Angular)',
+    },
+    experience: {
+      entreprise: 'HIMYDATA',
+      poste: { fr: 'Développeur fullstack', en: 'Full-stack developer' },
+      contrat: { fr: 'Alternance', en: 'Work-study placement' },
+      technos: ['Python', 'Vue.js', 'Angular'],
     },
   },
   {
@@ -67,6 +74,12 @@ export const parcours: EntreeParcours[] = [
       en: 'Work-study placement, Python back-end developer, QITI',
     },
     detail: { fr: 'Équipe DevOps, méthode Scrum', en: 'DevOps team, Scrum method' },
+    experience: {
+      entreprise: 'QITI',
+      poste: { fr: 'Développeur back-end Python', en: 'Python back-end developer' },
+      contrat: { fr: 'Alternance', en: 'Work-study placement' },
+      technos: ['Python'],
+    },
   },
   {
     id: 'intel-ia',

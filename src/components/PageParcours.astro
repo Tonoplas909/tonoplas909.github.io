@@ -21,6 +21,7 @@ const entrees = trierParcours(parcours).map((entree) => ({
   periode: formatPeriode(entree, lang),
   titre: entree.titre[lang],
   detail: entree.detail?.[lang],
+  entreprise: entree.experience?.entreprise,
 }));
 const enCours = entrees.filter((entree) => entree.enCours);
 const etat = statut(lang);
@@ -49,6 +50,13 @@ const etat = statut(lang);
               <span class="contenu">
                 <span class="titre">{entree.titre}</span>
                 {entree.detail && <span class="detail">{entree.detail}</span>}
+                {entree.entreprise && (
+                  <a class="lien-experience" href={`${sectionPath(lang, 'experiences')}#${entree.id}`}>
+                    {t(lang, 'experiences.detail')}
+                    <span class="sr-only"> : {entree.entreprise}</span>
+                    <span aria-hidden="true"> →</span>
+                  </a>
+                )}
               </span>
             )}
             <span class="type">{t(lang, `type.${entree.type}`)}</span>
@@ -176,6 +184,16 @@ const etat = statut(lang);
   .detail {
     font-size: 13px;
     color: var(--text-3);
+  }
+
+  .lien-experience {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: var(--target);
+    font-size: 12px;
+    color: var(--accent);
   }
 
   .entree--compacte .periode {

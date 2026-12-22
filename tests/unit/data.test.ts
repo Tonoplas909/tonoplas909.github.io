@@ -178,6 +178,29 @@ describe('profil', () => {
   });
 });
 
+describe('expériences', () => {
+  const experiences = parcours.flatMap((entree) => (entree.experience ? [{ ...entree, ...entree.experience }] : []));
+
+  it('couvrent les alternances, sans Flunch qui reste dans la frise seulement', () => {
+    expect(experiences.map((experience) => experience.id)).toEqual(['eng-it', 'himydata', 'qiti']);
+  });
+
+  it('ne citent que des technos présentes dans les compétences', () => {
+    const connues = groupesCompetences.flatMap((groupe) => groupe.items.map((item) => item.nom));
+    for (const experience of experiences) {
+      for (const techno of experience.technos ?? []) expect(connues, experience.entreprise).toContain(techno);
+    }
+  });
+
+  it('ont des missions dans les deux langues quand elles en ont', () => {
+    for (const experience of experiences) {
+      if (experience.missions) {
+        expect(experience.missions.en.length, experience.entreprise).toBe(experience.missions.fr.length);
+      }
+    }
+  });
+});
+
 describe('parcours', () => {
   it('a des entrées aux identifiants uniques', () => {
     expect(parcours.length).toBeGreaterThan(0);
